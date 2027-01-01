@@ -1,0 +1,51 @@
+.filterChip,
+.filterChip:focus-visible {
+  border-radius: var(--radius-pill);
+}
+
+.filterChip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--chip-height);
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--easing),
+    color var(--duration-fast) var(--easing);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The chip looks 32 px tall; its tap area extends to the 44 px minimum. */
+.filterChip::after {
+  content: '';
+  position: absolute;
+  inset: calc((var(--chip-height) - var(--touch-target)) / 2) 0;
+}
+
+.filterChip[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+@media (hover: hover) {
+  .filterChip:hover {
+    border-color: var(--color-primary);
+  }
+}
+
+.filterChip:disabled {
+  border-color: transparent;
+  background: var(--color-disabled-surface);
+  color: var(--color-on-disabled);
+  cursor: not-allowed;
+}

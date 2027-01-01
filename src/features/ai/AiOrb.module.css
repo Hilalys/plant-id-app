@@ -1,0 +1,234 @@
+/*
+ * Everything moves with transform and opacity only, and the soft edges are
+ * gradients instead of blur filters, so it stays smooth on phones.
+ */
+.orb {
+  --orb-breath: var(--duration-orb);
+
+  position: relative;
+  align-self: center;
+  /* The rings never widen the page. */
+  overflow: clip;
+  /* The box is mostly room for the rings: let it run under the title and the text. */
+  pointer-events: none;
+}
+
+.lg {
+  width: var(--ai-orb-size);
+  height: var(--ai-orb-size);
+  margin-block: calc(var(--space-12) * -1) calc(var(--space-8) * -1);
+}
+
+.sm {
+  width: var(--ai-orb-small);
+  height: var(--ai-orb-small);
+  margin-block: calc(var(--space-12) * -1) calc(var(--space-5) * -1);
+}
+
+.busy {
+  --orb-breath: var(--duration-orb-busy);
+}
+
+.orb span,
+.waves {
+  position: absolute;
+  animation-play-state: running;
+}
+
+/* Three thin rings that spread and fade, one after the other. At rest they stand around the ball. */
+.ring {
+  inset: 11%;
+  border: var(--border-width) solid var(--palette-green-400);
+  border-radius: var(--radius-pill);
+  opacity: 0.12;
+}
+
+.ring:nth-child(2) {
+  inset: 16%;
+  opacity: 0.22;
+}
+
+.ring:nth-child(3) {
+  inset: 21%;
+  opacity: 0.35;
+}
+
+/* The ball, with Hilal's greens drifting inside it. */
+.ball {
+  inset: calc((100% - var(--ai-orb-ball)) / 2);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    100deg,
+    var(--palette-orb-mint),
+    var(--palette-green-400) 60%,
+    var(--palette-green-600)
+  );
+  /* Keeps the moving layers inside the round edge on Safari. */
+  isolation: isolate;
+}
+
+.blob {
+  width: 110%;
+  height: 110%;
+  border-radius: var(--radius-pill);
+}
+
+.blobDeep {
+  inset: 25% auto auto 35%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--palette-green-600) 60%, transparent),
+    transparent
+  );
+}
+
+.blobLight {
+  inset: -30% auto auto 20%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--palette-orb-light) 85%, transparent),
+    transparent
+  );
+}
+
+.blobMint {
+  inset: 5% auto auto -50%;
+  background: radial-gradient(closest-side, var(--palette-orb-mint), transparent);
+}
+
+/* Larger than the ball, so its edge never shows as it sways. */
+.waves {
+  inset: -20% auto auto -30%;
+  width: 160%;
+  max-width: none;
+  /* Lights the greens up instead of graying them. */
+  mix-blend-mode: overlay;
+  height: 140%;
+}
+
+/* A tap on the ball pauses it; the sign shows on hover, focus and while paused. */
+.toggle {
+  position: absolute;
+  inset: calc((100% - var(--ai-orb-ball)) / 2);
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.orb .pauseGlyph,
+.orb .playGlyph {
+  position: static;
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+  background: var(--color-primary-hover);
+}
+
+.pauseGlyph {
+  clip-path: polygon(15% 8%, 40% 8%, 40% 92%, 60% 92%, 60% 8%, 85% 8%, 85% 92%, 15% 92%);
+  opacity: 0;
+}
+
+.playGlyph {
+  clip-path: polygon(22% 8%, 92% 50%, 22% 92%);
+}
+
+.toggle:focus-visible .pauseGlyph {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .toggle:hover .pauseGlyph {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ring {
+    inset: 11%;
+    animation: ripple calc(var(--orb-breath) * 1.2) linear infinite;
+  }
+
+  .ring:nth-child(2) {
+    inset: 11%;
+    animation-delay: calc(var(--orb-breath) * -0.4);
+  }
+
+  .ring:nth-child(3) {
+    inset: 11%;
+    animation-delay: calc(var(--orb-breath) * -0.8);
+  }
+
+  .blobDeep {
+    animation: drift-left calc(var(--orb-breath) * 0.9) ease-in-out infinite alternate;
+  }
+
+  .blobLight {
+    animation: drift-down calc(var(--orb-breath) * 1.1) ease-in-out infinite alternate;
+  }
+
+  .blobMint {
+    animation: drift-right calc(var(--orb-breath) * 0.8) ease-in-out infinite alternate;
+  }
+
+  .waves {
+    animation: sway calc(var(--orb-breath) * 1.2) ease-in-out infinite alternate;
+  }
+
+  .orb.still span,
+  .still .waves {
+    animation-play-state: paused;
+  }
+}
+
+/* Nothing to pause when nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+  .toggle {
+    display: none;
+  }
+}
+
+/* From the ball's edge (its size over the ring's) to the ring's full size. */
+@keyframes ripple {
+  from {
+    transform: scale(0.57);
+    opacity: 0.6;
+  }
+
+  to {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+@keyframes drift-left {
+  to {
+    transform: translate(-45%, -20%) scale(1.15);
+  }
+}
+
+@keyframes drift-right {
+  to {
+    transform: translate(40%, 25%) scale(1.2);
+  }
+}
+
+@keyframes drift-down {
+  to {
+    transform: translate(-15%, 45%) scale(0.9);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-14deg) translateX(-6%);
+  }
+
+  to {
+    transform: rotate(16deg) translateX(8%) scale(1.15);
+  }
+}

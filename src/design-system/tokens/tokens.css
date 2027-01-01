@@ -1,0 +1,235 @@
+/*
+ * Design tokens as CSS custom properties.
+ * Mirrors tokens.ts — tokens.test.ts fails if they drift apart.
+ */
+
+:root {
+  /* Palette */
+  --palette-green-800: #1b5e20;
+  --palette-green-50: #e8f5e9;
+  --palette-green-700: #2e7d32;
+  --palette-green-600: #1c9722;
+  --palette-green-400: #42bb48;
+  --palette-orb-light: #1ef028; /* the AI Bot orb's own greens, from Hilal's SVG */
+  --palette-orb-mint: #81e2aa;
+  --palette-red-700: #c62828;
+  --palette-red-50: #fdecea;
+  --palette-red-600: #e53935;
+  --palette-orange-600: #ef6c00;
+  --palette-amber-500: #f9a825;
+  --palette-blue-700: #0277bd;
+  --palette-sun-light: #ffd400; /* the small sun and cloud on Home */
+  --palette-sun-dark: #ff9412;
+  --palette-cloud-shade: #ffe3c4;
+  --palette-ink: #1e2021;
+  --palette-gray-600: #6b6c6d;
+  --palette-gray-500: #8b8c8d;
+  --palette-gray-300: #d0d0d0;
+  --palette-gray-200: #e6e6e6;
+  --palette-white: #fdfdfd;
+  --palette-canvas: #fcfcfc;
+
+  /* Semantic colors: components use these */
+  --color-bg: var(--palette-canvas);
+  --color-surface: var(--palette-white);
+  --color-text: var(--palette-ink);
+  --color-text-muted: var(--palette-gray-600);
+  --color-primary: var(--palette-green-700);
+  --color-on-primary: var(--palette-white);
+  --color-primary-hover: var(--palette-green-800);
+  --color-primary-soft: var(--palette-green-50);
+  --color-accent: var(--palette-green-600);
+  --color-accent-soft: var(--palette-green-400);
+  --color-danger: var(--palette-red-700);
+  --color-on-danger: var(--palette-white);
+  --color-danger-icon: var(--palette-red-600);
+  --color-danger-soft: var(--palette-red-50);
+  --color-severity-mild: var(--palette-amber-500);
+  --color-severity-moderate: var(--palette-orange-600);
+  --color-severity-severe: var(--palette-red-600);
+  --color-border: var(--palette-gray-200);
+  --color-chip: var(--palette-gray-200);
+  --color-border-strong: var(--palette-gray-500);
+  --color-icon-muted: var(--palette-gray-500);
+  --color-disabled: var(--palette-gray-300);
+  --color-disabled-surface: var(--palette-gray-200);
+  --color-on-disabled: var(--palette-gray-600);
+  --color-focus: var(--palette-green-700);
+  /* Camera screen: light controls on a dark, live picture */
+  --color-camera: var(--palette-ink);
+  --color-on-camera: var(--palette-white);
+  --color-water: var(--palette-blue-700); /* the amount in the Water calculator */
+  --color-loader: var(--palette-gray-200); /* Scanning dots, beside the green ones */
+  --color-camera-scrim: rgb(30 32 33 / 72%); /* ink at 72%: text stays 4.5:1 over any photo */
+  /* Labels over Hilal's photos: the same tested scrim as the camera */
+  --color-photo-scrim: var(--color-camera-scrim);
+  --color-on-photo: var(--color-on-camera);
+
+  /* Typography (rem, so the user's text-size setting is respected) */
+  --font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --line-height: 1.4;
+  --letter-spacing: 0.02em;
+  --font-size-display: 3rem; /* 48px, the amount or reading a tool gives */
+  --font-size-h1: 1.75rem; /* 28px, onboarding headline */
+  --font-size-h2: 1.5rem; /* 24px */
+  --font-size-h4: 1.125rem; /* 18px */
+  --font-size-h5: 1rem; /* 16px */
+  --font-size-h6: 0.875rem; /* 14px */
+  --font-size-h7: 0.75rem; /* 12px */
+  --font-size-body: 1rem; /* 16px */
+  --font-size-body-small: 0.875rem; /* 14px */
+  --font-size-button: 1rem; /* 16px, with the smaller buttons */
+
+  /* Spacing (4px scale) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Shape */
+  --border-width: 1px;
+  --border-width-strong: 2px;
+  --radius-md: 8px;
+  --radius-bar: 12px; /* top corners of the tab bar */
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  /*
+   * Nested corners: an inner radius is never smaller than the outer one
+   * scaled by the size ratio between them. 0.9 is a full-width photo inside
+   * a padded card at the 393 px frame (319 / 353 px).
+   */
+  --radius-nested-scale: 0.9;
+
+  /* Layout grid: 4 columns, 16 gutter, 24 margin */
+  --grid-columns: 4;
+  --grid-gutter: 16px;
+  --grid-margin: 24px;
+  --frame-width: 393px;
+  /* Space the phone's own notch and home bar need; the phone frame sets its own. */
+  --safe-area-top: env(safe-area-inset-top);
+  --safe-area-bottom: env(safe-area-inset-bottom);
+  /* Above a screen's title: puts its center at 71 px under the status bar, as in the frames */
+  --screen-top: calc(var(--space-1) + var(--safe-area-top));
+  /* Phone frame on bigger screens: a 393×852 screen, as in Figma */
+  --phone-height: 852px;
+  --phone-bezel: 11px;
+  --phone-radius: 46px; /* the screen's corners */
+  --phone-island-width: 112px;
+  --phone-island-height: 32px;
+  /* In px, not rem: drawn parts of the phone, beside a cutout of a fixed size */
+  --phone-status-font-size: 16px;
+  --phone-status-icon-width: 18px;
+  --phone-battery-width: 27px;
+  --phone-battery-height: 14px;
+  --phone-battery-radius: 4px;
+  --phone-battery-font-size: 11px;
+  --phone-navigation-height: 44px; /* Android's Back and Home */
+  --phone-home-width: 44px;
+  --phone-home-height: 10px;
+
+  /* Interaction */
+  --touch-target: 44px;
+  --control-height: 44px; /* full-size buttons: Hilal's review, smaller than the frames' 56 */
+  --control-height-small: 36px; /* small buttons; the tap area stays 44 */
+  --icon-button-size: 50px; /* Figma rule: icon buttons sit in a 50×50 frame */
+  --field-height: 48px; /* Search_bar */
+  --chip-height: 32px; /* Plant Page info chips */
+  --switch-width: 51px;
+  --switch-height: 31px;
+  --switch-knob: 27px;
+  --list-row-height: 96px; /* Garden and search result rows */
+  --list-row-media: 106px;
+  --light-ring: 17px; /* Light meter ring (345 px across) */
+  --choice-height: 62px; /* Water calculator Option cards */
+  --slider-knob: 26px; /* Water calculator slider */
+  --sheet-steady-height: 33.3rem; /* Water calculator: 533 px, the same for every step */
+  --sheet-grabber-width: 48px; /* the line at the top of a sheet */
+  --result-art-size: 164px; /* Scan_no_result picture */
+  --loader-dot-size: 22px; /* Scan_loading: four dots, 2×2 */
+  --loader-dot-grow: 1.5; /* the bigger dot in Hilal's Spinner Pulse 4 */
+  --scan-thumb-size: 96px; /* photo in the result card over the camera */
+  --blur-backdrop: 24px; /* the photo behind "Scanning" */
+  --scan-progress-width: 240px; /* model download bar on Scanning */
+  --onboarding-hero-height: min(56dvh, 477px); /* photo area of Onboarding_1 (393×477) */
+  --bell-size: 18px; /* on Home, with its red dot */
+  --bell-dot-size: 5px;
+  --weather-icon-width: 24px;
+  --tip-label-height: 34px; /* "Daily Tips" (118×34) */
+  --home-row-height: 106px; /* Plant & Mushroom Categories (345×106) */
+  --tip-card-min-height: 152px; /* Daily Tips card on Home (345×152) */
+  --water-result-art-size: 185px; /* Water calculator result picture */
+  /* Avatars in rem, so the initials inside them grow with the text size. */
+  --avatar-sm: 2rem; /* Hub posts */
+  --avatar-md: 2.5rem; /* Share post */
+  --avatar-home: 3.125rem; /* 50 px on Home */
+  --avatar-lg: 3.5rem; /* profile */
+  --avatar-xl: 6rem; /* changing the profile picture */
+  --feature-icon-tile: 4rem; /* a plant's photo beside its reminder */
+  --hub-post-photo: 100px; /* photo beside a Hub post */
+  --blog-card-width: 132px; /* Latest Blog Posts cards */
+  --blog-card-photo: 104px;
+  --account-hero-height: min(36dvh, 300px); /* photo area of the account frames (393×300) */
+  --code-box-size: 4.5rem; /* one digit of the email code */
+  --text-area-height: 180px; /* Write something, on Share */
+  --trend-size: 62px; /* round photos in Search's Trends row */
+  --ai-orb-size: min(328px, 84vw); /* AI Bot start screen: a 118 px orb and its glow */
+  --ai-orb-ball: 44%; /* the ball in the middle of its rings */
+  --ai-orb-small: 172px; /* AI Bot above a chat */
+  --reading-width: 40rem; /* longest line on text pages (Terms, Privacy) */
+  --onboarding-action-width: 250px; /* Next button */
+  --scan-button-size: 52px; /* raised Scan button in the tab bar */
+  --shutter-size: 84px; /* Scan_identify_plant shutter */
+  --shutter-ring: 4px;
+  --scan-frame-size: min(100%, 40dvh); /* corner brackets while aiming (345 px) */
+  --scan-frame-result-size: min(199px, 56vw); /* smaller, above the result card */
+  --scan-frame-corner: 39%; /* length of each bracket */
+  --scan-frame-line: 6px;
+  /* Space kept free under page content so the fixed tab bar never covers it. */
+  /* Partly in rem: the bar grows with the text size, so the space does too. */
+  --tab-bar-clearance: calc(var(--space-10) + 4rem + var(--safe-area-bottom));
+  /* Where a message (Toast) floats: above the tab bar, or near the edge without one. */
+  --toast-bottom: calc(var(--space-4) + var(--safe-area-bottom));
+  --icon-tile: 40px; /* soft square or circle behind a fact's icon */
+  --icon-size-sm: 16px;
+  --icon-size-row: 20px; /* list rows, chevrons, buttons */
+  --icon-size-field: 22px; /* search fields */
+  --icon-size-md: 24px; /* tab bar */
+  --icon-size-lg: 32px;
+  --icon-size-tool: 36px; /* Care tools cards */
+  --icon-size-feature: 56px; /* Share Access to Garden */
+  --icon-size-xl: 96px;
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-focus);
+
+  /* Elevation */
+  --shadow-raised: 0 4px 4px rgb(45 45 45 / 5%);
+  --shadow-floating: 0 8px 24px rgb(45 45 45 / 18%);
+  --shadow-phone: 0 32px 72px rgb(0 0 0 / 45%), 0 8px 20px rgb(0 0 0 / 30%);
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-loader: 1800ms; /* one round of the Scanning dots, three steps */
+  --duration-orb: 7s; /* one slow breath of the AI Bot orb */
+  --duration-orb-busy: 2.4s; /* the same while it answers */
+  --easing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* The app inside the phone frame: keep clear of the camera. The phone's buttons are below it. */
+:root[data-in-phone] {
+  --safe-area-top: 44px;
+  --safe-area-bottom: 0px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}

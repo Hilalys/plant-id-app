@@ -1,0 +1,292 @@
+/* Full screen, like the Settings frame (no tab bar). Also used by the pages Settings opens. */
+.page {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  max-width: var(--frame-width);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: var(--screen-top) var(--grid-margin) calc(var(--space-8) + var(--safe-area-bottom));
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+/* Moves below the picture when the text is large. */
+.profileText {
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+
+/* Lines up with the text above it. */
+.profileEdit {
+  margin-inline-start: calc(var(--space-3) * -1);
+}
+
+.profileName {
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.profileEmail {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+  overflow-wrap: anywhere;
+}
+
+.signedOut {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--font-size-body-small);
+}
+
+.signedOutTitle {
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+}
+
+.groupTitle {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+}
+
+/* One bordered box per group, rows split by hairlines, as in the frame. */
+.group {
+  margin: 0;
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  list-style: none;
+}
+
+.group > li + li {
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--field-height);
+  padding: var(--space-1) 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--font-size-body);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+div.row {
+  cursor: default;
+}
+
+.rowIcon {
+  flex-shrink: 0;
+}
+
+.rowLabel {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rowValue {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--color-icon-muted);
+}
+
+.danger {
+  color: var(--color-danger);
+}
+
+@media (hover: hover) {
+  a.row:hover .rowLabel,
+  button.row:hover .rowLabel {
+    text-decoration: underline;
+  }
+}
+
+.toggleRow {
+  padding: var(--space-2) 0;
+}
+
+.rowHint {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}
+
+.sheetActions {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+/* Text pages (Terms, Privacy, FAQ, Tell Friends). */
+.text {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--reading-width);
+  font-size: var(--font-size-body);
+}
+
+.text h2 {
+  margin-top: var(--space-3);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+}
+
+.text ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.faq {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faq details {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--field-height);
+  padding: var(--space-2) var(--space-4);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary svg {
+  flex-shrink: 0;
+  transition: rotate var(--duration-fast) var(--easing);
+}
+
+.faq details[open] summary svg {
+  rotate: 180deg;
+}
+
+.faq details > p {
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+.languages {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.language {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--field-height);
+  padding: 0 var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.language:has(input:checked) {
+  border-color: var(--color-primary);
+}
+
+.language:has(input:disabled) {
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.language input {
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+.language span {
+  flex: 1;
+}
+
+.link {
+  overflow-wrap: anywhere;
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq summary svg {
+    transition: none;
+  }
+}
+
+/* Permissions: name and state on one line, what it's for under them. */
+.permission {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) 0;
+}
+
+.permissionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+}
+
+/* A switch row's hint lines up with its text, after the icon. */
+.toggleRow .rowHint {
+  padding-inline-start: calc(var(--icon-size-row) + var(--space-3));
+}

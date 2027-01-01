@@ -1,0 +1,39 @@
+.empty,
+.noMatches {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-6);
+  text-align: center;
+}
+
+.empty > p,
+.text {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+  overflow-wrap: anywhere;
+}
+
+/* Hilal's potted plant from Search_error, on no background. */
+.picture,
+.roundPicture {
+  width: var(--result-art-size);
+  height: var(--result-art-size);
+  object-fit: contain;
+}
+
+.roundPicture {
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+}
+
+.title,
+.largeTitle {
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.largeTitle {
+  font-size: var(--font-size-h2);
+}

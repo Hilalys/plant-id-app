@@ -1,0 +1,20 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--chip-height);
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid var(--color-chip);
+  border-radius: var(--radius-pill);
+  background: var(--color-chip);
+  color: var(--color-text);
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height);
+}
+
+.warning {
+  border-color: var(--color-danger);
+  background: var(--color-surface);
+  color: var(--color-danger);
+  font-weight: var(--font-weight-medium);
+}

@@ -1,0 +1,43 @@
+/* Fixed at the bottom of the app, as wide as the content. Taps beside the message go through. */
+.region {
+  position: fixed;
+  inset-inline: 0;
+  bottom: var(--toast-bottom);
+  z-index: 2;
+  max-width: var(--frame-width);
+  margin-inline: auto;
+  padding-inline: var(--grid-margin);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  min-height: var(--field-height);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-floating);
+  pointer-events: auto;
+  animation: rise var(--duration-base) var(--easing);
+}
+
+.problemIcon {
+  color: var(--color-danger);
+}
+
+.message {
+  flex: 1 1 10rem;
+  font-size: var(--font-size-body-small);
+  overflow-wrap: anywhere;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--space-6);
+  }
+}

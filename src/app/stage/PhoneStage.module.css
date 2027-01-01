@@ -1,0 +1,75 @@
+/* In a small window the phone's screen fills the page, with nothing around it. */
+.stage {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.space {
+  position: relative;
+  height: 100%;
+}
+
+.phone {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.screen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--color-bg);
+}
+
+.island {
+  display: none;
+}
+
+/* The same query as STAGE_QUERY in phoneFrame.ts. */
+@media (min-width: 500px) and (min-height: 500px) {
+  .stage {
+    padding: var(--space-4);
+    background: var(--palette-green-800) url('/images/stage/ferns.webp') center / cover;
+  }
+
+  /* Always the same proportions: a small window scales the whole phone (usePhoneScale). */
+  .phone {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    box-sizing: content-box;
+    width: var(--frame-width);
+    height: var(--phone-height);
+    transform: translate(-50%, -50%) scale(var(--phone-scale));
+    padding: var(--phone-bezel);
+    border-radius: calc(var(--phone-radius) + var(--phone-bezel));
+    background: var(--palette-ink);
+    box-shadow:
+      inset 0 0 0 var(--border-width-strong) var(--palette-gray-600),
+      var(--shadow-phone);
+  }
+
+  /* The mask hides nothing itself. It keeps the corners round while the camera plays,
+     which Chrome otherwise draws square. */
+  .screen {
+    height: calc(100% - var(--phone-navigation-height));
+    border-radius: var(--phone-radius) var(--phone-radius) 0 0;
+    mask: linear-gradient(var(--palette-ink) 0 0);
+  }
+
+  /* The camera cutout; taps go through to the screen. */
+  .island {
+    position: absolute;
+    top: calc(var(--phone-bezel) + var(--space-2));
+    left: 50%;
+    display: block;
+    width: var(--phone-island-width);
+    height: var(--phone-island-height);
+    border-radius: var(--radius-pill);
+    background: var(--palette-ink);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+}

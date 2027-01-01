@@ -1,0 +1,112 @@
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-width: var(--frame-width);
+  min-height: 100dvh;
+  margin-inline: auto;
+}
+
+/* Hilal's photo, cropped to the Figma photo area. Green shows while it loads. */
+.hero {
+  flex-shrink: 0;
+  height: var(--onboarding-hero-height);
+  background: var(--color-primary);
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.top {
+  position: absolute;
+  top: var(--safe-area-top);
+  left: 0;
+  padding: var(--space-2) var(--space-2);
+}
+
+.skip,
+.skip:focus-visible {
+  border-radius: var(--radius-md);
+}
+
+.skip {
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  /* Over a photo: the dark scrim keeps the label at 4.5:1 on any picture. */
+  background: var(--color-photo-scrim);
+  color: var(--color-on-photo);
+  font-size: var(--font-size-body-small);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.skip:focus-visible {
+  box-shadow:
+    0 0 0 var(--border-width-strong) var(--color-on-photo),
+    0 0 0 calc(var(--border-width-strong) * 2) var(--color-primary);
+}
+
+.sheet {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-top: calc(var(--space-6) * -1);
+  padding: var(--space-4) var(--space-5) calc(var(--space-8) + var(--safe-area-bottom));
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--color-bg);
+  text-align: center;
+}
+
+.progress {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.progress li {
+  width: var(--space-12);
+  height: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-border-strong);
+}
+
+/* Current step: green and wider, so it isn't told by color alone. */
+.progress .current {
+  width: calc(var(--space-12) * 1.5);
+  background: var(--color-primary);
+}
+
+.title {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.body {
+  margin-top: var(--space-6);
+  font-size: var(--font-size-body);
+}
+
+.action {
+  display: grid;
+  gap: var(--space-2);
+  width: min(100%, var(--onboarding-action-width));
+  margin: auto auto 0;
+  padding-top: var(--space-8);
+}

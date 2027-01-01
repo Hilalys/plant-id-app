@@ -1,0 +1,65 @@
+{
+  "name": "plant-id",
+  "version": "0.1.0",
+  "description": "Accessible working prototype of the Plant ID app",
+  "scripts": {
+    "test": "vitest run",
+    "predev": "node scripts/copy-litert.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/copy-litert.mjs",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "typecheck": "tsc -b --pretty",
+    "test:watch": "vitest",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run format:check",
+    "icons": "node scripts/generate-icons.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hilalys/plant-id-app.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Hilalys/plant-id-app/issues"
+  },
+  "homepage": "https://github.com/Hilalys/plant-id-app#readme",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource/poppins": "^5.3.1",
+    "@litertjs/core": "^2.6.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@iconify-json/streamline": "^1.2.5",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "axe-core": "^4.14.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "fake-indexeddb": "^6.2.9",
+    "globals": "^17.15.0",
+    "jpeg-js": "^0.4.4",
+    "jsdom": "^31.2.0",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

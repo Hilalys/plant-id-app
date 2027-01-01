@@ -1,0 +1,5 @@
+/* On the right, just above the list it's about. */
+.download {
+  justify-content: flex-end;
+  margin-top: calc(var(--space-2) * -1);
+}

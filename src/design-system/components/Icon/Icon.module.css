@@ -1,0 +1,44 @@
+.icon {
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.sm {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.md {
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+}
+
+.lg {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+}
+
+.xl {
+  width: var(--icon-size-xl);
+  height: var(--icon-size-xl);
+}
+
+.row {
+  width: var(--icon-size-row);
+  height: var(--icon-size-row);
+}
+
+.field {
+  width: var(--icon-size-field);
+  height: var(--icon-size-field);
+}
+
+.tool {
+  width: var(--icon-size-tool);
+  height: var(--icon-size-tool);
+}
+
+.feature {
+  width: var(--icon-size-feature);
+  height: var(--icon-size-feature);
+}

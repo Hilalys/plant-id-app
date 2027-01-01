@@ -1,0 +1,58 @@
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-width: var(--frame-width);
+  min-height: 100dvh;
+  margin-inline: auto;
+  background: var(--color-bg);
+}
+
+/* Hilal's photo, cropped to the 393×300 area of the frames. Green shows while it loads. */
+.hero {
+  flex-shrink: 0;
+  height: var(--account-hero-height);
+  background: var(--color-primary);
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.top {
+  position: absolute;
+  top: var(--safe-area-top);
+  left: 0;
+  padding: var(--space-2);
+}
+
+.sheet {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: calc(var(--space-12) + var(--safe-area-top)) var(--grid-margin)
+    calc(var(--space-8) + var(--safe-area-bottom));
+  background: var(--color-bg);
+}
+
+.withPhoto .sheet {
+  margin-top: calc(var(--space-6) * -1);
+  padding-top: var(--space-6);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.title {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height);
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.title:focus {
+  outline: none;
+}

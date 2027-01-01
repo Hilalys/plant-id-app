@@ -1,0 +1,163 @@
+/* Full screen, no tab bar, like the Plant Page. */
+.page {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  max-width: var(--frame-width);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: var(--screen-top) var(--grid-margin) calc(var(--space-8) + var(--safe-area-bottom));
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* Hilal's warning line: red icon and the word "Warning", then the text. */
+.warning {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  color: var(--color-text);
+  font-size: var(--font-size-body-small);
+}
+
+.warningIcon {
+  flex: none;
+  margin-top: var(--space-1);
+  color: var(--color-danger-icon);
+}
+
+/* Photo with the danger badge over its top-left corner. */
+.photoFrame {
+  position: relative;
+  display: grid;
+}
+
+.badgeSpot {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  max-width: calc(100% - var(--space-4));
+}
+
+/* "Highly Poisonous" in Figma: white on red, icon and words. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-danger);
+  color: var(--color-on-danger);
+  font-size: var(--font-size-body-small);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Chips wrap onto as many rows as they need (200% text, 320 px). */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lookAlikeLine {
+  font-size: var(--font-size-body-small);
+}
+
+.inlineLink {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+  text-decoration: underline;
+}
+
+.hero {
+  display: grid;
+  margin: 0;
+}
+
+.heroImage {
+  width: 100%;
+  aspect-ratio: 345 / 245;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  background: var(--color-border);
+}
+
+/* Photo credit (CC BY): small text, but a full 44 px tap target. */
+.credit {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-h7);
+  overflow-wrap: anywhere;
+}
+
+.titles {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.name {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+}
+
+.scientific {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-h4);
+}
+
+.tabs {
+  margin-top: var(--space-2);
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* What a dangerous mushroom does: red text after an icon, never color alone. */
+.danger {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--color-danger);
+  font-size: var(--font-size-body-small);
+  font-weight: var(--font-weight-medium);
+}
+
+.danger > svg {
+  flex: none;
+  margin-top: var(--space-1);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.sectionTitle {
+  font-size: var(--font-size-h5);
+  font-weight: var(--font-weight-medium);
+}
+
+.body,
+.lead {
+  font-size: var(--font-size-body-small);
+}
+
+.lead {
+  color: var(--color-text-muted);
+}
+
+.rows {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

@@ -1,0 +1,131 @@
+/* Sits at the bottom of the screen, within the 393 px frame. */
+.sheet {
+  width: 100%;
+  max-width: var(--frame-width);
+  max-height: none;
+  margin: auto auto 0;
+  padding: 0;
+  overflow: visible; /* the picture above the top edge; the content scrolls instead */
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.sheet::backdrop {
+  background: var(--color-camera-scrim);
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  max-height: 90dvh;
+  padding: var(--space-2) var(--grid-margin) calc(var(--space-6) + var(--safe-area-bottom));
+  overflow-y: auto;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+}
+
+/* One height for every step: the top and the buttons stay, the middle scrolls. */
+.steady {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: var(--sheet-steady-height);
+}
+
+/* Room at the sides, so focus rings aren't cut off. */
+.body {
+  margin-inline: calc(var(--space-1) * -1);
+  padding: var(--space-1);
+  overflow-y: auto;
+}
+
+/* Keeps the top half of the picture on the screen. */
+.withArt {
+  max-height: calc(100dvh - var(--water-result-art-size) / 2 - var(--space-4));
+}
+
+.art {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+  translate: 0 -50%;
+}
+
+/* A phone on its side: too low to keep the top and the buttons in place. */
+@media (max-height: 30rem) {
+  .steady {
+    grid-template-rows: none;
+    height: auto;
+  }
+
+  .body {
+    overflow-y: visible;
+  }
+}
+
+/* The grabber and header can be pulled down to close (touch only scrolls the page elsewhere). */
+.dragArea {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+/* "Line 1" in Figma: a 48 px bar centered at the top. */
+.grabber {
+  width: var(--sheet-grabber-width);
+  height: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-border-strong);
+}
+
+.sheet[data-dragging] {
+  transition: none;
+}
+
+.sheet:not([data-dragging]) {
+  transition: translate var(--duration-fast) var(--easing);
+}
+
+.header {
+  justify-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline-end: calc(var(--space-3) * -1);
+}
+
+.back {
+  margin-inline: calc(var(--space-4) * -1) calc(var(--space-3) * -1);
+}
+
+.close {
+  margin-inline-start: auto;
+}
+
+.title {
+  min-width: 0;
+  outline: none;
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet[open] {
+    animation: rise var(--duration-base) var(--easing);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(var(--space-8));
+    opacity: 0;
+  }
+}

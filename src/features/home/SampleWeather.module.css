@@ -1,0 +1,28 @@
+.weather {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: var(--weather-icon-width);
+}
+
+.sunLight {
+  stop-color: var(--palette-sun-light);
+}
+
+.sunDark {
+  stop-color: var(--palette-sun-dark);
+}
+
+.cloudLight {
+  stop-color: var(--palette-white);
+}
+
+.cloudShade {
+  stop-color: var(--palette-cloud-shade);
+}

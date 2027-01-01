@@ -1,0 +1,32 @@
+.shell {
+  --toast-bottom: var(--tab-bar-clearance);
+
+  min-height: 100dvh;
+}
+
+/* No tab bar: the page only keeps clear of the home indicator. */
+.plain {
+  --tab-bar-clearance: calc(var(--space-8) + var(--safe-area-bottom));
+  --toast-bottom: calc(var(--space-4) + var(--safe-area-bottom));
+}
+
+.main {
+  max-width: var(--frame-width);
+  margin-inline: auto;
+  padding: var(--screen-top) var(--grid-margin) var(--tab-bar-clearance);
+}
+
+.tabBar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Only the bar itself takes taps; the space beside it on wide screens doesn't. */
+.tabBarInner {
+  max-width: var(--frame-width);
+  margin-inline: auto;
+  pointer-events: auto;
+}

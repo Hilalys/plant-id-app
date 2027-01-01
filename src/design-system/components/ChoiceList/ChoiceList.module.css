@@ -1,0 +1,119 @@
+.group {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--color-danger);
+  font-size: var(--font-size-body-small);
+}
+
+.error svg {
+  flex-shrink: 0;
+  margin-top: calc((1lh - var(--icon-size-sm)) / 2);
+}
+
+/* The Figma `Option` card: 62 px tall, photo on the left. */
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--choice-height);
+  padding-inline: var(--space-4);
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+/* Selected: a solid green card, as in the frames, with a check mark. */
+.choice:has(:checked) {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.choice:has(:checked) .description {
+  color: inherit;
+}
+
+.choice:has(:focus-visible) {
+  box-shadow: var(--focus-ring);
+}
+
+@media (hover: hover) {
+  .choice:not(:has(:checked)):hover {
+    border-color: var(--color-primary);
+  }
+}
+
+/* The card itself shows focus and choice; the radio stays for keyboards and screen readers. */
+.radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.check {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  visibility: hidden;
+}
+
+.choice:has(:checked) .check {
+  visibility: visible;
+}
+
+@media (forced-colors: active) {
+  .choice:has(:checked) {
+    outline: var(--border-width-strong) solid Highlight;
+  }
+}
+
+.image {
+  flex-shrink: 0;
+  align-self: stretch;
+  width: var(--choice-height);
+  /* The card sets the height; a tall photo is cropped, not allowed to stretch it. */
+  height: 0;
+  min-height: 100%;
+  margin-inline-start: calc(var(--space-4) * -1);
+  object-fit: cover;
+}
+
+.text {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-3);
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--font-size-h5);
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.description {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}

@@ -1,0 +1,268 @@
+/* Full screen, no tab bar, as in the Figma result frames. */
+.page {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  max-width: var(--frame-width);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: var(--screen-top) var(--grid-margin) calc(var(--space-6) + var(--safe-area-bottom));
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/*
+ * A result straight on the page, as in Hilal's result frames: the photo,
+ * then the text, with no box around them (no box in a box).
+ */
+.result {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 329 / 238;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  background: var(--color-camera);
+}
+
+/* "Is it true?" overlaps the bottom of the photo, as in Figma's Accuracy row. */
+.feedback {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  margin-top: calc(-1 * var(--space-6));
+}
+
+.question {
+  padding: var(--space-2) var(--space-6);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  font-size: var(--font-size-body-small);
+  font-weight: var(--font-weight-medium);
+}
+
+.thanks {
+  min-height: calc(var(--font-size-body-small) * var(--line-height));
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+  text-align: center;
+}
+
+/* Gray scientific name under the common name, as on Plant Page. */
+.scientific {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body);
+}
+
+.summary {
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-body-small);
+}
+
+/* A known photo of the plant to compare with: thumbnail and credit side by side. */
+.reference {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block: 0 var(--space-2);
+}
+
+.referenceImage {
+  flex: none;
+  width: var(--list-row-media);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  background: var(--color-border);
+}
+
+.referenceText {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  font-size: var(--font-size-body-small);
+}
+
+/* Credit link: small text, but underlined and a full 44 px tall to tap. */
+.credit {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-h7);
+  overflow-wrap: anywhere;
+}
+
+.name {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+}
+
+.chip {
+  justify-self: start;
+  margin-block: var(--space-2);
+}
+
+.body {
+  margin-bottom: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}
+
+.lead {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}
+
+/* How to get a surer answer: set apart by a green rule, in body text color. */
+.tip {
+  padding-inline-start: var(--space-3);
+  border-inline-start: var(--border-width-strong) solid var(--color-accent);
+  color: var(--color-text);
+  font-size: var(--font-size-body-small);
+}
+
+.rows {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.subtitle {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-h6);
+  font-weight: var(--font-weight-medium);
+}
+
+.guesses {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-body-small);
+}
+
+/* The two full-width actions from the Figma result frames. */
+.actions {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+/* Multiple mode: which photos the answer rests on. */
+.basis {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline: var(--grid-margin);
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}
+
+/* See Details over Retake Photo, a little narrower than the page, as in Figma. */
+.mushroomActions {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-inline: var(--space-6);
+}
+
+/* Hilal's health score bar: red or green, white text and an icon. */
+.healthBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+}
+
+.healthBar.healthy {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.healthBar.sick {
+  background: var(--color-danger);
+  color: var(--color-on-danger);
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+}
+
+.issueList {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.issue {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Severity dot, as in the frame; its word always sits next to it. */
+.dot {
+  display: inline-block;
+  flex: none;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: var(--radius-pill);
+  vertical-align: middle;
+}
+
+.mild {
+  background: var(--color-severity-mild);
+}
+
+.moderate {
+  background: var(--color-severity-moderate);
+}
+
+.severe {
+  background: var(--color-severity-severe);
+}
+
+/* Problems are separated by a hairline, not boxed (no box in a box). */
+.condition {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.condition + .condition {
+  padding-top: var(--space-4);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.conditionName {
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  font-size: var(--font-size-body-small);
+}

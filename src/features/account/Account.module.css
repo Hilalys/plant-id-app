@@ -1,0 +1,134 @@
+/* Shared by the account screens' content. */
+.lead {
+  font-size: var(--font-size-body);
+  text-align: center;
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-accent-soft);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-body-small);
+}
+
+.note svg {
+  flex-shrink: 0;
+  margin-top: calc((1lh - var(--icon-size-md)) / 2);
+  color: var(--color-primary);
+}
+
+.form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.options {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* The primary action sits low on the screen, as in the frames. */
+.actions {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-6);
+}
+
+.forgot {
+  justify-self: end;
+}
+
+.inlineLink,
+.forgot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  color: var(--color-text);
+  font-size: var(--font-size-body-small);
+  font-weight: var(--font-weight-medium);
+  text-decoration: underline;
+}
+
+.switch {
+  font-size: var(--font-size-body-small);
+  text-align: center;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body);
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.check {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.checkLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  font-size: var(--font-size-body-small);
+  cursor: pointer;
+}
+
+.checkLabel input {
+  flex-shrink: 0;
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.checkLabel a {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--color-danger);
+  font-size: var(--font-size-body-small);
+}
+
+.error svg {
+  flex-shrink: 0;
+  margin-top: calc((1lh - var(--icon-size-sm)) / 2);
+}
+
+.resend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.timer {
+  color: var(--color-primary);
+  font-size: var(--font-size-body-small);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,173 @@
+/* Full screen, no tab bar, as in the Figma Plant Page frame. */
+.page {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  max-width: var(--frame-width);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: var(--screen-top) var(--grid-margin) calc(var(--space-8) + var(--safe-area-bottom));
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.hero {
+  display: grid;
+  margin: 0;
+}
+
+/* 345 × 245 in Figma: wide photo with the card corner radius. */
+.heroImage {
+  width: 100%;
+  aspect-ratio: 345 / 245;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  background: var(--color-border);
+}
+
+/* Photo credit (CC BY): small text, but a full 44 px tap target. */
+.credit {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-h7);
+  overflow-wrap: anywhere;
+}
+
+.titles {
+  display: grid;
+  gap: var(--space-1);
+}
+
+/* "Jasmine": H2 24 px Medium; the scientific name under it in gray, 18 px. */
+.name {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+}
+
+.scientific {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-h4);
+}
+
+/* Chips wrap onto as many rows as they need (200% text, 320 px). */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary {
+  font-size: var(--font-size-body-small);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.sectionTitle {
+  font-size: var(--font-size-h5);
+  font-weight: var(--font-weight-medium);
+}
+
+.didYouKnow {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-accent-soft);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--font-size-body-small);
+}
+
+.didYouKnowTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-primary);
+  font-size: var(--font-size-h6);
+  font-weight: var(--font-weight-medium);
+}
+
+/* The Care tab's cards. */
+.cards {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* Safety: who it concerns, the level and what to do. */
+.facts {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.fact,
+.warningFact {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+/* A warning gets a red edge and an icon next to its label, never color alone. */
+.warningFact {
+  border-color: var(--color-danger);
+  border-inline-start-width: var(--border-width-strong);
+}
+
+.factName {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-h7);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+}
+
+.factValue {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: var(--font-size-body-small);
+  overflow-wrap: anywhere;
+}
+
+.label,
+.warningLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+}
+
+.warningLabel {
+  color: var(--color-danger);
+}
+
+.note {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-h7);
+}
+
+.garden {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.gardenNote {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}

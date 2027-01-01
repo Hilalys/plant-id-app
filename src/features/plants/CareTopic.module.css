@@ -1,0 +1,19 @@
+.topic {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.title {
+  font-size: var(--font-size-h6);
+  font-weight: var(--font-weight-medium);
+}
+
+.label {
+  color: var(--color-primary);
+  font-size: var(--font-size-body-small);
+  font-weight: var(--font-weight-medium);
+}
+
+.text {
+  font-size: var(--font-size-body-small);
+}

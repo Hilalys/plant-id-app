@@ -1,0 +1,40 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"],
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "skipLibCheck": true,
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "erasableSyntaxOnly": true,
+
+    "paths": { "@/*": ["./src/*"] }
+  },
+  "include": ["src"],
+  // Tests that run in Node (the real model) get Node types in tsconfig.node-tests.json.
+  "exclude": [
+    "src/test/litert.ts",
+    "src/lib/offline/serviceWorker.build.test.ts",
+    "src/lib/model/iris.test.ts",
+    "src/lib/model/extraModels.test.ts",
+    "src/lib/model/photoQuality.test.ts",
+    "src/data/plants/plants.test.ts",
+    "src/data/mushrooms/mushrooms.test.ts",
+    "src/data/leafConditions/leafConditions.test.ts",
+    "src/data/categories/categories.test.ts"
+  ]
+}

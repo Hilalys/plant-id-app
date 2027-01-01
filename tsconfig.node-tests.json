@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node-tests.tsbuildinfo",
+    "types": ["node", "vite/client", "vitest/globals"]
+  },
+  "include": [
+    "src/test/litert.ts",
+    "src/lib/offline/serviceWorker.build.test.ts",
+    "src/lib/model/iris.test.ts",
+    "src/lib/model/extraModels.test.ts",
+    "src/lib/model/photoQuality.test.ts",
+    "src/data/plants/plants.test.ts",
+    "src/data/mushrooms/mushrooms.test.ts",
+    "src/data/leafConditions/leafConditions.test.ts",
+    "src/data/categories/categories.test.ts"
+  ],
+  "exclude": []
+}

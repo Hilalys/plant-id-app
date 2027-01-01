@@ -1,0 +1,45 @@
+.title {
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Three square cards (109 px in the frame); they stack when the text is large. */
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  gap: var(--space-2);
+  /* Up to 1 px wider, so three cards are whole pixels wide and the icons stay sharp. */
+  column-gap: calc(var(--space-2) + mod(100% - 2 * var(--space-2), 3px) / 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-2);
+  height: 100%;
+  min-height: 6.875rem;
+  padding: var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.icon {
+  align-self: flex-end;
+  margin: var(--space-1) calc(var(--space-1) - var(--nudge) * var(--icon-size-tool) / 14) 0 0;
+  color: var(--color-accent);
+}
+
+@media (hover: hover) {
+  .tool:hover {
+    border-color: var(--color-primary);
+  }
+}

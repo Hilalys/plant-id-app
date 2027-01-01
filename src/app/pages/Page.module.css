@@ -1,0 +1,5 @@
+.frame {
+  max-width: var(--frame-width);
+  margin-inline: auto;
+  padding: calc(var(--space-8) + var(--safe-area-top)) var(--grid-margin) var(--space-12);
+}

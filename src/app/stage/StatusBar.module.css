@@ -1,0 +1,85 @@
+.bar {
+  display: none;
+}
+
+/* Page content scrolls away under the bar, so the time never sits on top of text. */
+:root[data-in-phone] .bar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--phone-island-width);
+  height: var(--safe-area-top);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--phone-status-font-size);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Screens that start with a photo or the camera: light, on a soft shade. */
+:root[data-in-phone]:has([data-status-bar='light']) .bar {
+  background: linear-gradient(var(--color-photo-scrim), transparent);
+  color: var(--color-on-photo);
+}
+
+/* Level with the camera cutout, and clear of the round corners. */
+.side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding-top: var(--space-1);
+}
+
+.side:first-child {
+  padding-inline-start: var(--space-3);
+}
+
+.side:last-child {
+  padding-inline-end: var(--space-3);
+}
+
+.icon {
+  width: var(--phone-status-icon-width);
+}
+
+.battery {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--phone-battery-width);
+  height: var(--phone-battery-height);
+  border-radius: var(--phone-battery-radius);
+  background: linear-gradient(
+    to right,
+    var(--color-text) var(--battery-level),
+    var(--color-icon-muted) var(--battery-level)
+  );
+  color: var(--color-bg);
+  font-size: var(--phone-battery-font-size);
+}
+
+:root:has([data-status-bar='light']) .battery {
+  background: linear-gradient(
+    to right,
+    var(--color-on-photo) var(--battery-level),
+    var(--color-disabled) var(--battery-level)
+  );
+  color: var(--color-text);
+}
+
+/* The battery's tip */
+.battery::after {
+  position: absolute;
+  left: calc(100% + var(--border-width));
+  width: var(--border-width-strong);
+  height: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-icon-muted);
+  content: '';
+}

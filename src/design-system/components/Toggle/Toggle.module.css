@@ -1,0 +1,97 @@
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  cursor: pointer;
+}
+
+.label {
+  font-size: var(--font-size-body-small);
+  color: var(--color-text-muted);
+}
+
+/* On: the text turns green with the switch, as in the frames. */
+.toggle:has(.switch:checked) .label {
+  color: var(--color-primary);
+}
+
+/* Settings rows: body-size text that takes the room, the switch on the right. */
+.rowLabel {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-size-body);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.end {
+  justify-content: flex-end;
+}
+
+.end .rowLabel {
+  flex: 0 1 auto;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+/* The checkbox itself is drawn as the switch track; ::before is the knob. */
+.switch,
+.switch:focus-visible {
+  border-radius: var(--radius-pill);
+}
+
+.switch {
+  position: relative;
+  flex-shrink: 0;
+  width: var(--switch-width);
+  height: var(--switch-height);
+  margin: 0;
+  appearance: none;
+  background: var(--color-border-strong);
+  cursor: pointer;
+  transition: background-color var(--duration-base) var(--easing);
+}
+
+.switch::before {
+  content: '';
+  position: absolute;
+  top: calc((var(--switch-height) - var(--switch-knob)) / 2);
+  left: calc((var(--switch-height) - var(--switch-knob)) / 2);
+  width: var(--switch-knob);
+  height: var(--switch-knob);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  transition: transform var(--duration-base) var(--easing);
+}
+
+.switch:checked {
+  background: var(--color-primary);
+}
+
+.switch:checked::before {
+  transform: translateX(calc(var(--switch-width) - var(--switch-height)));
+}
+
+.switch:disabled {
+  background: var(--color-disabled);
+  cursor: not-allowed;
+}
+
+.toggle:has(.switch:disabled) {
+  cursor: not-allowed;
+}
+
+/* Windows High Contrast: keep the track and knob visible. */
+@media (forced-colors: active) {
+  .switch {
+    border: var(--border-width) solid CanvasText;
+  }
+
+  .switch::before {
+    background: CanvasText;
+  }
+}

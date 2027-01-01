@@ -1,0 +1,46 @@
+.table {
+  margin: 0;
+  padding-inline: var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+/* The tile sits beside both lines, so a list reader still hears name, then value. */
+.row {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: calc(var(--icon-tile) + 2 * var(--space-3));
+  padding-block: var(--space-2);
+  padding-inline-start: calc(var(--icon-tile) + var(--space-3));
+}
+
+.row + .row {
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.tile {
+  position: absolute;
+  top: var(--space-3);
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--icon-tile);
+  height: var(--icon-tile);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.name {
+  font-size: var(--font-size-h6);
+  font-weight: var(--font-weight-medium);
+}
+
+.value {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+  overflow-wrap: anywhere;
+}

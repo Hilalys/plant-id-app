@@ -1,0 +1,84 @@
+.row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-4);
+  min-height: var(--list-row-height);
+  padding-inline-end: var(--space-2);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  transition: border-color var(--duration-fast) var(--easing);
+}
+
+@media (hover: hover) {
+  .row:hover {
+    border-color: var(--color-primary);
+  }
+}
+
+.media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Narrower on small screens with large text, so the name keeps room. */
+  flex: 0 0 min(var(--list-row-media), 31%);
+  background: var(--color-chip);
+  color: var(--color-accent);
+}
+
+/* Fills the media column without setting the row's height: a tall photo
+   is cropped, not allowed to stretch the row. */
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+  padding-block: var(--space-3);
+}
+
+.title {
+  font-size: var(--font-size-h5);
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.large {
+  min-height: var(--home-row-height);
+}
+
+.large .title {
+  font-size: var(--font-size-h4);
+}
+
+.subtitle {
+  font-size: var(--font-size-h7);
+  color: var(--color-text-muted);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.chevron {
+  align-self: center;
+  color: var(--color-icon-muted);
+}
+
+/* The searched text inside a title: green, no background (Search_results). */
+.mark {
+  background: none;
+  color: var(--color-primary);
+}

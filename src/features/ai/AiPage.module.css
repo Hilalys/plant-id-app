@@ -1,0 +1,290 @@
+/* AI Bot, inside the tab bar shell: header, orb, the chat, and the question bar at the bottom. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: calc(100dvh - var(--tab-bar-clearance) - var(--screen-top));
+}
+
+.header {
+  display: grid;
+  grid-template-columns: var(--icon-button-size) 1fr var(--icon-button-size);
+  align-items: center;
+  margin-inline-start: calc((var(--icon-button-size) - var(--icon-size-row)) / -2);
+}
+
+.title {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  text-align: center;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.prompt {
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}
+
+.messages {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.messages:empty {
+  display: none;
+}
+
+/* Your question: green bubble on the right, with the time, as in the frame. */
+.you {
+  justify-self: end;
+  max-width: 85%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--font-size-body-small);
+  overflow-wrap: anywhere;
+}
+
+.time {
+  text-align: end;
+  font-size: var(--font-size-h7);
+}
+
+/* The answer: light bubble on the left. */
+.bot {
+  justify-self: start;
+  max-width: 92%;
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--font-size-body-small);
+}
+
+.answer {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.listTitle {
+  font-weight: var(--font-weight-medium);
+}
+
+.bullets {
+  margin: 0;
+  padding-inline-start: var(--space-5);
+}
+
+.warning {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--color-danger);
+}
+
+.warning svg {
+  flex-shrink: 0;
+  margin-top: calc((1lh - var(--icon-size-sm)) / 2);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.typing {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}
+
+.dots {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+.dots span {
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  animation: blink var(--duration-loader) var(--easing) infinite;
+}
+
+.dots span:nth-child(2) {
+  animation-delay: calc(var(--duration-loader) / 6);
+}
+
+.dots span:nth-child(3) {
+  animation-delay: calc(var(--duration-loader) / 3);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dots span {
+    animation: none;
+  }
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-top: auto;
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suggestion {
+  min-height: var(--touch-target);
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-h7);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .suggestion:hover {
+    border-color: var(--color-primary);
+  }
+}
+
+.inputBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--field-height);
+  padding-inline: var(--space-4) var(--space-1);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.inputBar:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--touch-target);
+  border: 0;
+  background: transparent;
+  font-size: var(--font-size-body);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.input:focus,
+.input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.send:disabled {
+  color: var(--color-icon-muted);
+  cursor: default;
+}
+
+/* History sheet. */
+.historyGroup {
+  display: grid;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+
+.historyDay {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+}
+
+.historyList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historyItem {
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: var(--space-1) 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--font-size-body);
+  text-align: start;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .historyItem:hover {
+    text-decoration: underline;
+  }
+}
+
+.sheetAction {
+  margin-top: var(--space-4);
+}

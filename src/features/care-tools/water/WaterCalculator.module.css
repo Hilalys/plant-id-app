@@ -1,0 +1,52 @@
+.step {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.note {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}
+
+/* Hilal's picture from the Water calculator result frame. */
+.resultArt {
+  width: var(--water-result-art-size);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+/* Starts below the lower half of the picture; the switch sits right above Close. */
+.result {
+  display: grid;
+  align-content: start;
+  grid-template-rows: auto auto 1fr;
+  gap: var(--space-6);
+  min-height: 100%;
+  padding-top: calc(var(--water-result-art-size) / 2 - var(--space-8));
+  text-align: center;
+}
+
+.resultTitle {
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-regular);
+}
+
+/* The answer itself, big and blue as in the frame. */
+.amount {
+  display: block;
+  margin-block: var(--space-2);
+  color: var(--color-water);
+  font-size: min(var(--font-size-display), 17vw); /* fits a small phone with large text */
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+}
+
+.postscript {
+  max-width: 21rem;
+  margin-inline: auto;
+  font-size: var(--font-size-body-small);
+}
+
+.resultToggle {
+  align-self: end;
+}

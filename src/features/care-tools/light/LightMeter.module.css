@@ -1,0 +1,150 @@
+/* Light on a dark leaf photo that fills the screen (Light_meter_light). */
+.screen {
+  --header-icon-color: var(--color-on-camera);
+
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  color: var(--color-on-camera);
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  max-width: var(--frame-width);
+  height: 100%;
+  margin-inline: auto;
+  object-fit: cover;
+}
+
+/* The camera's tested scrim, so white text stays readable on the photo. */
+.screen::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  max-width: var(--frame-width);
+  margin-inline: auto;
+  background: var(--color-photo-scrim);
+}
+
+.lead {
+  max-width: 19rem;
+  margin: var(--space-8) auto var(--space-6);
+  text-align: center;
+}
+
+/* One big ring: gray while off, red when it's dim, green when plants can grow. */
+.ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  min-height: min-content;
+  overflow: hidden;
+  border: var(--light-ring) solid var(--color-icon-muted);
+  border-radius: 50%;
+}
+
+.ring[data-level] {
+  border-color: var(--color-accent);
+}
+
+.ring[data-level='low'] {
+  border-color: var(--color-danger-icon);
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.inside {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  padding: var(--space-6);
+  font-size: var(--font-size-body-small);
+  text-align: center;
+}
+
+.ring[data-level] .inside {
+  background: var(--color-camera-scrim);
+}
+
+.level {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.reading {
+  display: grid;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+/* Four steps, dim to bright; filled ones are taller, not color alone. */
+.meter {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: end;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.segment {
+  height: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-icon-muted);
+}
+
+.segment[data-on] {
+  height: var(--space-4);
+  background: var(--color-on-camera);
+}
+
+.segment[aria-current] {
+  outline: var(--border-width-strong) solid var(--color-on-camera);
+  outline-offset: var(--border-width-strong);
+}
+
+.suited {
+  font-size: var(--font-size-body-small);
+}
+
+.link {
+  color: inherit;
+  font-weight: var(--font-weight-medium);
+}
+
+.note {
+  font-size: var(--font-size-body-small);
+  text-align: center;
+}
+
+.byEye {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.byEye ul {
+  margin: 0;
+  padding-inline-start: var(--space-5);
+}

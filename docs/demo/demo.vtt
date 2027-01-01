@@ -1,0 +1,105 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:04.070
+Plant ID is an app I designed in Figma.
+
+2
+00:00:04.120 --> 00:00:10.710
+This project is an exercise in turning my design into a working prototype, one that runs in a browser.
+
+3
+00:00:11.260 --> 00:00:15.860
+Home has a daily tip, the care tools and the plant categories.
+
+4
+00:00:15.910 --> 00:00:18.340
+The green button in the middle is Scan.
+
+5
+00:00:18.890 --> 00:00:21.740
+I point the camera at a plant and take a photo.
+
+6
+00:00:21.790 --> 00:00:25.350
+A model on the device checks it against the plants it knows.
+
+7
+00:00:25.400 --> 00:00:30.020
+This one's a bird of paradise, and the app calls it a very likely match.
+
+8
+00:00:30.070 --> 00:00:34.360
+If it isn't sure, it says so and suggests how to take a better photo.
+
+9
+00:00:34.910 --> 00:00:40.350
+The plant's page covers light, water, and whether it's toxic to people or pets.
+
+10
+00:00:40.400 --> 00:00:43.230
+If the plant is mine, I add it to my garden.
+
+11
+00:00:43.780 --> 00:00:45.750
+Diagnose looks at a leaf.
+
+12
+00:00:45.800 --> 00:00:52.270
+First it tells me if the leaf seems healthy or sick, then what the problem might be and what to do about it.
+
+13
+00:00:52.320 --> 00:00:56.040
+It knows 14 garden crops, but not houseplants.
+
+14
+00:00:56.590 --> 00:01:00.920
+Mushrooms have their own mode, because a mistake there can be dangerous.
+
+15
+00:01:00.970 --> 00:01:05.590
+The warning comes first, and the app never says a mushroom is safe to eat.
+
+16
+00:01:06.140 --> 00:01:08.040
+Then there are the care tools.
+
+17
+00:01:08.090 --> 00:01:15.240
+The water calculator asks about the plant, the pot and the room, and works out how much to water and how often.
+
+18
+00:01:15.790 --> 00:01:19.850
+The light meter uses the camera to tell a bright spot from a dim one.
+
+19
+00:01:20.400 --> 00:01:26.220
+For a reminder, I choose the plant, the task, the time, and how often it repeats.
+
+20
+00:01:26.770 --> 00:01:30.900
+My garden keeps the plants I've saved and their diagnoses together.
+
+21
+00:01:31.450 --> 00:01:34.280
+The Green Hub and the AI Bot are demos.
+
+22
+00:01:34.330 --> 00:01:38.990
+The people in the Hub are made up, and the bot answers from the app's own notes.
+
+23
+00:01:39.540 --> 00:01:41.330
+Photos stay on the device.
+
+24
+00:01:41.380 --> 00:01:44.650
+There are no ads, and every feature is free.
+
+25
+00:01:44.700 --> 00:01:51.240
+It's still a prototype and it can be wrong, so please don't use it to decide what's safe to eat or touch.
+
+26
+00:01:51.790 --> 00:01:55.290
+The full design process is in my case study.

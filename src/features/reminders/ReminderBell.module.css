@@ -1,0 +1,20 @@
+.bell {
+  position: relative;
+  display: inline-flex;
+}
+
+.bell .icon {
+  width: var(--bell-size);
+  height: var(--bell-size);
+}
+
+/* On the bell's right shoulder. */
+.dot {
+  position: absolute;
+  top: 0;
+  right: var(--border-width-strong);
+  width: var(--bell-dot-size);
+  height: var(--bell-dot-size);
+  border-radius: var(--radius-pill);
+  background: var(--color-danger-icon);
+}

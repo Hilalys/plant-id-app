@@ -1,0 +1,89 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--choice-height);
+  padding-inline: var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.card:has(:focus-visible) {
+  box-shadow: var(--focus-ring);
+}
+
+/* The card shows focus; the whole height of the row can be dragged. */
+.range,
+.range:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.range {
+  flex: 1;
+  min-width: 0;
+  height: var(--touch-target);
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    to right,
+    var(--color-primary) var(--filled),
+    var(--color-border) var(--filled)
+  );
+}
+
+.range::-moz-range-track {
+  height: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-border);
+}
+
+.range::-moz-range-progress {
+  height: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+}
+
+/* White as in the frames, with a gray edge so it stands out from the card. */
+.range::-webkit-slider-thumb {
+  width: var(--slider-knob);
+  height: var(--slider-knob);
+  margin-top: calc((var(--space-1) - var(--slider-knob)) / 2);
+  appearance: none;
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+}
+
+.range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--slider-knob);
+  height: var(--slider-knob);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-raised);
+}
+
+/* As wide as the longest value, so the track doesn't jump while dragging. */
+.value {
+  min-width: 3rem;
+  font-size: var(--font-size-body-small);
+  font-weight: var(--font-weight-medium);
+  text-align: end;
+}
+
+@media (forced-colors: active) {
+  .range {
+    appearance: auto;
+  }
+}

@@ -1,0 +1,24 @@
+.card {
+  --card-radius: var(--radius-md);
+  --card-padding: 0px;
+  /*
+   * Nested corners: an element inside the padding uses this. It follows the
+   * card's curve (radius minus the gap), but never gets smaller than the
+   * card's radius scaled by their size ratio, so it can't collapse to a
+   * square corner.
+   */
+  --card-inner-radius: max(
+    calc(var(--card-radius) - var(--card-padding) - var(--border-width)),
+    calc(var(--card-radius) * var(--radius-nested-scale))
+  );
+
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+}
+
+.padded {
+  --card-padding: var(--space-4);
+  padding: var(--card-padding);
+}

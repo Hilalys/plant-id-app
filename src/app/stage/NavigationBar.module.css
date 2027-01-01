@@ -1,0 +1,72 @@
+/* Shown with the phone; in a small window there is no phone to have buttons. */
+.bar {
+  display: none;
+}
+
+/* The same query as STAGE_QUERY in phoneFrame.ts. */
+@media (min-width: 500px) and (min-height: 500px) {
+  .bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    /* 1 px over the screen's edge: when the phone is scaled down, its dark body would
+       otherwise show through as a thin line. */
+    position: relative;
+    height: calc(var(--phone-navigation-height) + var(--border-width));
+    margin-top: calc(-1 * var(--border-width));
+    border-radius: 0 0 var(--phone-radius) var(--phone-radius);
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  /* The camera screens are dark down to the edge. */
+  :root[data-phone-camera] .bar {
+    background: var(--color-camera);
+    color: var(--color-on-camera);
+  }
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: calc(2 * var(--touch-target));
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: var(--border-width-strong) solid currentColor;
+  outline-offset: calc(-1 * var(--space-1));
+}
+
+.button:active {
+  opacity: 0.6;
+}
+
+/* Home is in the middle, Back on the right, where a right thumb reaches it (Hilal's call). */
+.button:first-child {
+  grid-column: 2;
+}
+
+.back {
+  width: var(--icon-size-row);
+  height: var(--icon-size-row);
+}
+
+.home {
+  width: var(--phone-home-width);
+  height: var(--phone-home-height);
+  border-radius: var(--radius-pill);
+  background: currentColor;
+}
+
+@media (forced-colors: active) {
+  .home {
+    background: ButtonText;
+  }
+}

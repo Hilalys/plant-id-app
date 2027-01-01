@@ -1,0 +1,60 @@
+.title {
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+}
+
+/* The whole card is one button, as tall as a plant row. */
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--list-row-height);
+  margin: 0;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+
+.text {
+  display: grid;
+  flex: 1;
+  gap: var(--space-1);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.name {
+  font-size: var(--font-size-h5);
+  font-weight: var(--font-weight-medium);
+}
+
+.body {
+  font-size: var(--font-size-h7);
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--color-icon-muted);
+}
+
+.sheet {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--color-primary);
+  }
+}

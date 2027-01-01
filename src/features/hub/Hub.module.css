@@ -1,0 +1,616 @@
+/* Green Hub, inside the tab bar shell. */
+.hub {
+  display: grid;
+  /* minmax(0, …): the sideways blog row must not widen the page. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.title {
+  display: grid;
+  place-items: center;
+  min-height: var(--icon-button-size);
+  margin-bottom: calc(var(--space-3) * -1);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  text-align: center;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.demo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}
+
+.demo svg {
+  flex-shrink: 0;
+  margin-top: calc((1lh - var(--icon-size-sm)) / 2);
+  color: var(--color-primary);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.search {
+  flex: 1 1 12rem;
+}
+
+/* "⊕ Share", an outlined box the height of the search field, as in the frame. */
+.shareLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--field-height);
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .shareLink:hover {
+    border-color: var(--color-primary);
+  }
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.sectionTitle {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+}
+
+.stack > .sectionTitle {
+  margin-bottom: 0;
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Daily Tips on Hilal's photo, as on Home. */
+.tip {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: var(--tip-card-min-height);
+  padding: 0 var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.tipPhoto {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tipLabel {
+  display: inline-block;
+  margin: 0 0 var(--space-3) calc(var(--space-4) * -1);
+  padding: var(--space-1) var(--space-4);
+  border-radius: 0 0 var(--radius-md) 0;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+}
+
+.tipText {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Latest Blog Posts: a row that scrolls sideways and runs off the right edge, as in the frame. */
+.blogRow {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0 calc(var(--grid-margin) * -1) 0 0;
+  padding: 0 var(--grid-margin) var(--space-2) 0;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+}
+
+.blogRow > li {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+.blogCard {
+  display: grid;
+  width: var(--blog-card-width);
+  height: 100%;
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.blogPhoto {
+  width: 100%;
+  height: var(--blog-card-photo);
+  object-fit: cover;
+}
+
+.blogText {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  padding: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+.blogTitle {
+  font-size: var(--font-size-body-small);
+  font-weight: var(--font-weight-medium);
+}
+
+.blogCardWide {
+  /* Narrower on small screens with large text, so the words keep room. */
+  grid-template-columns: min(var(--list-row-media), 31%) minmax(0, 1fr);
+  width: 100%;
+}
+
+/* The text sets the height; a tall photo is cropped, not allowed to stretch the card. */
+.blogCardWide .blogPhoto {
+  height: 0;
+  min-height: max(100%, var(--list-row-height));
+}
+
+.blogCardWide .blogText {
+  align-content: center;
+  padding: var(--space-3);
+}
+
+.blogCardWide .blogTitle {
+  font-size: var(--font-size-body);
+}
+
+.blogSummary {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}
+
+@media (hover: hover) {
+  .blogCard:hover .blogTitle {
+    text-decoration: underline;
+  }
+}
+
+/* A post card: text and actions on the left, the photo on the right. */
+.post {
+  position: relative;
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.postMain {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.authorName {
+  font-size: var(--font-size-body-small);
+  font-weight: var(--font-weight-medium);
+}
+
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.label {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: var(--font-size-h7);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height);
+}
+
+.label[data-label='help'] {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.postText {
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--font-size-body-small);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.postLink {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* The text's link covers the card, so the whole card opens the post. */
+.postLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+}
+
+.postLink:focus-visible {
+  box-shadow: none;
+}
+
+.postLink:focus-visible::after {
+  box-shadow: var(--focus-ring);
+}
+
+@media (hover: hover) {
+  .post:hover {
+    border-color: var(--color-primary);
+  }
+}
+
+.postPhoto {
+  flex-shrink: 0;
+  align-self: flex-start;
+  width: var(--hub-post-photo);
+  height: var(--hub-post-photo);
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+/* Like, comments and save: above the card's link, so each keeps its own tap. */
+.actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  margin-inline-start: calc(var(--space-2) * -1);
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-h7);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Gray until you use it: red for a like, green for a comment or a save. */
+.action[aria-pressed='true'],
+.commented {
+  color: var(--color-primary);
+}
+
+.like[aria-pressed='true'] {
+  color: var(--color-danger);
+}
+
+@media (hover: hover) {
+  .like:hover {
+    background: var(--color-danger-soft);
+  }
+
+  .action:not(.like):hover {
+    background: var(--color-primary-soft);
+  }
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--color-icon-muted);
+}
+
+.activityRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--field-height);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.activityLabel {
+  flex: 1;
+  font-size: var(--font-size-body);
+}
+
+@media (hover: hover) {
+  .activityRow:hover {
+    border-color: var(--color-primary);
+  }
+}
+
+/* Full-screen Hub pages: a post, a blog post, Share, activity lists. */
+.page {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  max-width: var(--frame-width);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: var(--screen-top) var(--grid-margin) calc(var(--space-8) + var(--safe-area-bottom));
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.postFull {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.postFull > button {
+  justify-self: start;
+}
+
+.postFullText {
+  font-size: var(--font-size-body);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.postFullPhoto {
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+.postFull .actions {
+  margin-inline-start: calc(var(--space-2) * -1);
+}
+
+.comments {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comment {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.commentBody {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  font-size: var(--font-size-body-small);
+  overflow-wrap: anywhere;
+}
+
+.commentForm {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.fieldLabel {
+  font-size: var(--font-size-body-small);
+  font-weight: var(--font-weight-medium);
+}
+
+.textArea {
+  width: 100%;
+  min-height: var(--field-height);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--font-size-body);
+  resize: vertical;
+}
+
+.textArea:focus-visible {
+  border-color: var(--color-primary);
+}
+
+.textArea[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--color-danger);
+  font-size: var(--font-size-body-small);
+}
+
+.error svg {
+  flex-shrink: 0;
+  margin-top: calc((1lh - var(--icon-size-sm)) / 2);
+}
+
+.status {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}
+
+.status:empty {
+  display: none;
+}
+
+.sheetActions {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+/* Blog post. */
+.article {
+  display: grid;
+  gap: var(--space-3);
+  font-size: var(--font-size-body);
+}
+
+.articlePhoto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+.articleTitle {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+}
+
+.articleSummary {
+  font-weight: var(--font-weight-medium);
+}
+
+.articleSection {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.articleHeading {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Share. */
+.shareAuthor {
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+}
+
+.shareForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 60dvh;
+}
+
+.labelPicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.writeBox {
+  display: grid;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.writeBox:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.writeBox .textArea {
+  min-height: var(--text-area-height);
+  border: 0;
+  background: transparent;
+  resize: none;
+}
+
+.writeBox .textArea:focus-visible {
+  box-shadow: none;
+}
+
+.counter {
+  justify-self: end;
+  padding: 0 var(--space-3) var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}
+
+.addMedia {
+  align-self: flex-start;
+}
+
+.photoPreview {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+
+.previewImage {
+  max-width: 100%;
+  max-height: calc(var(--hub-post-photo) * 2);
+  border-radius: var(--radius-md);
+}
+
+.shareAction {
+  margin-top: auto;
+}

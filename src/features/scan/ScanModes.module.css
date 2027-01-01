@@ -1,0 +1,69 @@
+.modes {
+  display: flex;
+  /* One row that scrolls sideways, as in Figma and phone cameras. "safe" keeps
+     the first mode reachable when the row is wider than the screen. */
+  justify-content: safe center;
+  gap: var(--space-2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--space-4);
+  /* Room for the focus ring, which would otherwise be clipped by the scroller. */
+  padding: var(--space-2) var(--space-1);
+  scrollbar-width: none;
+}
+
+.modes::-webkit-scrollbar {
+  display: none;
+}
+
+/* Pill from Figma. The tap area reaches 44 px, past the pill itself. */
+.mode {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: var(--chip-height);
+  margin: 0;
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-lg);
+  background: var(--color-camera-scrim);
+  color: var(--color-on-camera);
+  font: inherit;
+  font-size: var(--font-size-body-small);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  flex: none;
+  scroll-snap-align: center;
+}
+
+.mode::after {
+  content: '';
+  position: absolute;
+  /* Counted from inside the border. */
+  inset: calc((var(--chip-height) - var(--touch-target)) / 2 - var(--border-width)) 0;
+}
+
+.mode:focus-visible {
+  border-radius: var(--radius-lg);
+}
+
+/* Selected: light pill with green text (Figma), a change of shape, not only hue. */
+.mode[aria-pressed='true'] {
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.mode[aria-disabled='true'] {
+  cursor: default;
+}
+
+/* "Soon" sits under the label, which keeps the pills narrow. */
+.soon {
+  font-size: var(--font-size-h7);
+  font-weight: var(--font-weight-regular);
+}

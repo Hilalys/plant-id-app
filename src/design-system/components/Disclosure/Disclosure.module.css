@@ -1,0 +1,61 @@
+.card {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--field-height);
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  list-style: none;
+  cursor: pointer;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.tile {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--icon-tile);
+  height: var(--icon-tile);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-size-h6);
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.chevron {
+  color: var(--color-text-muted);
+  transition: rotate var(--duration-fast) var(--easing);
+}
+
+.card[open] .chevron {
+  rotate: 180deg;
+}
+
+.content {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+@media (hover: hover) {
+  .summary:hover {
+    background: var(--color-primary-soft);
+  }
+}

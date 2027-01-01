@@ -1,0 +1,194 @@
+.screen {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.lead {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}
+
+.textLink {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.rows {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.section {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.sectionTitle {
+  font-size: var(--font-size-h5);
+  font-weight: var(--font-weight-medium);
+}
+
+.recent {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A full-width row, at least 44 px tall, like the Search_input list. */
+.recentItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: var(--space-2) 0;
+  border: none;
+  border-bottom: var(--border-width) solid var(--color-border);
+  background: none;
+  text-align: start;
+  cursor: pointer;
+}
+
+.recentIcon {
+  color: var(--color-icon-muted);
+}
+
+@media (hover: hover) {
+  .recentItem:hover {
+    color: var(--color-primary);
+  }
+}
+
+/* Categories grid: two columns, one on narrow screens with large text. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+  gap: var(--grid-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A card: Hilal's square cover, then the name centered under it, as in the frame. */
+.tile {
+  display: grid;
+  align-content: start;
+  height: 100%;
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: inherit;
+  text-decoration: none;
+}
+
+.tileImage {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--color-chip);
+}
+
+@media (hover: hover) {
+  .tile:hover .tileName {
+    text-decoration: underline;
+  }
+}
+
+.tileText {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-2);
+  text-align: center;
+}
+
+.tileName {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+}
+
+.tileCount {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-h7);
+}
+
+/* "Never eat a plant or mushroom based on this app." */
+.warning {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  color: var(--color-text);
+  font-size: var(--font-size-body-small);
+  font-weight: var(--font-weight-medium);
+}
+
+.warningIcon {
+  flex: none;
+  margin-top: var(--space-1);
+  color: var(--color-danger-icon);
+}
+
+/* Trends: four round photos in a row with the name under each (Search_input). */
+.trends {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--trend-size), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trend {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-h7);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.trendPhoto {
+  width: var(--trend-size);
+  height: var(--trend-size);
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+  background: var(--color-border);
+}
+
+@media (hover: hover) {
+  .trend:hover {
+    color: var(--color-primary);
+  }
+}
+
+/* "Search for plants and more": opens Search, styled like the search field (Home, Categories). */
+.searchLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--field-height);
+  padding-inline: var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+  text-decoration: none;
+}
+
+.searchIcon {
+  color: var(--color-icon-muted);
+}

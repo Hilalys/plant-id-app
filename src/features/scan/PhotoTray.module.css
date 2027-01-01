@@ -1,0 +1,88 @@
+/* Scan_multiple_plant: thumbnails over the camera, above the mode switch. */
+.tray {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+.title {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-camera-scrim);
+  color: var(--color-on-camera);
+  font-size: var(--font-size-body-small);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+}
+
+.slots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slot {
+  position: relative;
+  width: var(--scan-thumb-size);
+  height: var(--scan-thumb-size);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: var(--border-width-strong) solid var(--color-on-camera);
+  border-radius: var(--radius-md);
+}
+
+/* The 44 px tap area reaches past the small visible circle (WCAG 2.5.8). */
+.remove {
+  position: absolute;
+  top: calc(var(--space-3) * -1);
+  right: calc(var(--space-3) * -1);
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-on-camera);
+  cursor: pointer;
+}
+
+.remove::before {
+  content: '';
+  position: absolute;
+  inset: var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-camera);
+}
+
+.remove > * {
+  position: relative;
+}
+
+/* The "+" slot from Figma: a dashed outline with a green plus. */
+.add {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: var(--border-width-strong) dashed var(--color-on-camera);
+  border-radius: var(--radius-md);
+  background: var(--color-camera-scrim);
+  color: var(--color-accent-soft);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .add:hover {
+    border-style: solid;
+  }
+}

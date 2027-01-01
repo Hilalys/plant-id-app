@@ -1,0 +1,180 @@
+.screen {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.setRows {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A Set Reminder row: 56 px, green once it's answered. */
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: calc(var(--space-12) + var(--space-2));
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.rowSet {
+  color: var(--color-primary);
+}
+
+.row svg {
+  flex-shrink: 0;
+}
+
+.rowText {
+  flex: 1;
+  min-width: 0;
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.rowHint {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}
+
+.rowChevron {
+  color: var(--color-icon-muted);
+}
+
+@media (hover: hover) {
+  .row:hover {
+    border-color: var(--color-primary);
+  }
+}
+
+.sheet {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  /* Grid items don't shrink below their content by default; date and time
+     inputs are wide, so without this they push past a 320 px screen at 200% text. */
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--font-size-h6);
+  font-weight: var(--font-weight-medium);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--field-height);
+  padding-inline: var(--space-4);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.input:focus-visible {
+  border-color: var(--color-focus);
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  color: var(--color-danger);
+  font-size: var(--font-size-body-small);
+}
+
+.error svg {
+  flex-shrink: 0;
+  margin-top: calc((1lh - var(--icon-size-sm)) / 2);
+}
+
+.textLink {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.note {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-small);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reminder {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: var(--space-2);
+}
+
+.reminder:has(> .reminderPhoto) {
+  grid-template-columns: auto 1fr auto;
+}
+
+.reminderPhoto {
+  width: var(--feature-icon-tile);
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+.reminderText {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.reminderTitle {
+  font-size: var(--font-size-h5);
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: break-word;
+}
+
+/* Due: icon + words + red text, never color alone. */
+.due {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-danger);
+  font-size: var(--font-size-body-small);
+  font-weight: var(--font-weight-medium);
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

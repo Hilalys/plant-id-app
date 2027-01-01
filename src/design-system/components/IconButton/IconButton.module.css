@@ -1,0 +1,91 @@
+.iconButton,
+.iconButton:focus-visible {
+  border-radius: var(--radius-pill);
+}
+
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--icon-button-size);
+  height: var(--icon-button-size);
+  margin: 0;
+  padding: 0;
+  border: var(--border-width) solid transparent;
+  background: transparent;
+  color: var(--icon-button-color, var(--color-text));
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--easing),
+    color var(--duration-fast) var(--easing);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.surface {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+/* Yes / no answers (Scan_result - plant): white icon on a filled circle. */
+.confirm,
+.confirm:active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.reject,
+.reject:active {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--color-on-danger);
+}
+
+/* Figma draws "no" as the "yes" thumb turned upside down. */
+.reject > svg {
+  transform: scaleY(-1);
+}
+
+@media (hover: hover) {
+  .confirm:hover {
+    background: var(--color-primary-hover);
+    color: var(--color-on-primary);
+  }
+
+  .reject:hover {
+    color: var(--color-on-danger);
+  }
+
+  .iconButton:hover {
+    color: var(--color-primary);
+  }
+}
+
+.iconButton:active {
+  color: var(--color-primary-hover);
+}
+
+/* Toggle on: a filled green circle, so the state shows as a shape change, not only a hue. */
+.iconButton[aria-pressed='true'] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* A filled answer is already "on" in color, so pressed adds a ring around it. */
+.confirm[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 var(--space-1) var(--color-surface),
+    0 0 0 calc(var(--space-1) + var(--border-width-strong)) var(--color-primary);
+}
+
+.iconButton:disabled {
+  background: transparent;
+  color: var(--color-icon-muted);
+  cursor: not-allowed;
+}
+
+.surface:disabled {
+  background: var(--color-disabled-surface);
+}

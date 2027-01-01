@@ -1,0 +1,50 @@
+/* Dark translucent card over the camera picture, photo to its edge, as in Figma. */
+.card {
+  --card-radius: var(--radius-md);
+
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--touch-target);
+  padding-inline-end: var(--space-4);
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--card-radius);
+  background: var(--color-camera-scrim);
+  color: var(--color-on-camera);
+  text-decoration: none;
+}
+
+.thumb {
+  /* The photo fills the card's left side; the card clips its corners. */
+  position: relative;
+  flex-shrink: 0;
+  align-self: stretch;
+  width: var(--scan-thumb-size);
+  min-height: var(--scan-thumb-size);
+  background: var(--color-camera);
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.text {
+  display: grid;
+  flex: 1;
+  gap: var(--space-1);
+}
+
+.title {
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+}
+
+.detail {
+  font-size: var(--font-size-body-small);
+}

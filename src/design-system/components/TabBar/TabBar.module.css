@@ -1,0 +1,109 @@
+.bar {
+  background: var(--color-surface);
+  border-top: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-bar) var(--radius-bar) 0 0;
+  /* Room for the home indicator on phones without a home button. */
+  padding-bottom: var(--safe-area-bottom);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: var(--space-2) var(--space-1) var(--space-3);
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: var(--space-1);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--easing);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.label {
+  font-size: var(--font-size-h7);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+  /* At very large text sizes labels hyphenate rather than overflow. */
+  overflow-wrap: break-word;
+  hyphens: auto;
+  max-width: 100%;
+}
+
+/* Current page: green text and icon, and the label in medium weight is underlined
+   for keyboard and color-blind users (color is not the only signal). */
+.active {
+  color: var(--color-primary);
+}
+
+.active svg {
+  color: var(--color-accent);
+}
+
+.active .scanButton svg {
+  color: inherit;
+}
+
+.active .label {
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-width-strong);
+  text-underline-offset: var(--space-1);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--color-text);
+  }
+
+  .active:hover {
+    color: var(--color-primary);
+  }
+}
+
+/* Raised Scan button: a green circle lifted above the bar. */
+.scan {
+  margin-top: calc(var(--scan-button-size) / -2);
+}
+
+.scanButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--scan-button-size);
+  height: var(--scan-button-size);
+  border-radius: var(--radius-pill);
+  /* The screens' own green: a white icon on it is 3.66:1, enough for an icon. */
+  background: var(--color-accent);
+  box-shadow: var(--shadow-raised);
+  color: var(--color-on-primary);
+  transition: background-color var(--duration-fast) var(--easing);
+}
+
+@media (hover: hover) {
+  .scan:hover .scanButton {
+    background: var(--color-primary-hover);
+  }
+}
+
+.scan:active .scanButton {
+  background: var(--color-primary-hover);
+}
+
+.scan:focus-visible {
+  border-radius: var(--radius-md);
+}
